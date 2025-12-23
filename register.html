@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="register.title">التسجيل - نظام البنك</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="language-selector">
+            <select id="languageSelect">
+                <option value="ar">العربية</option>
+                <option value="en">English</option>
+            </select>
+        </div>
+        <div class="form-box">
+            <h1 data-i18n="register.heading">إنشاء حساب جديد</h1>
+            <form id="registerForm">
+                <div class="input-group">
+                    <label for="fullName" data-i18n="common.fullName">الاسم الكامل</label>
+                    <input type="text" id="fullName" required>
+                </div>
+                <div class="input-group">
+                    <label for="email" data-i18n="common.email">البريد الإلكتروني</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="input-group">
+                    <label for="phone" data-i18n="common.phone">رقم الهاتف</label>
+                    <input type="tel" id="phone" required>
+                </div>
+                <div class="input-group">
+                    <label for="password" data-i18n="common.password">كلمة المرور</label>
+                    <input type="password" id="password" required>
+                </div>
+                <div class="input-group">
+                    <label for="confirmPassword" data-i18n="common.confirmPassword">تأكيد كلمة المرور</label>
+                    <input type="password" id="confirmPassword" required>
+                </div>
+                <button type="submit" id="registerBtn" data-i18n="register.register">تسجيل</button>
+                <p class="error-message" id="errorMessage"></p>
+            </form>
+            <p class="link-text"><a href="index.html" data-i18n="register.haveAccount">لديك حساب بالفعل؟ سجل الدخول</a>
+            </p>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="translations.js"></script>
+    <script src="register.js"></script>
+</body>
+
+</html>

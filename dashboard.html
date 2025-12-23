@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="dashboard.title">لوحة التحكم - نظام البنك</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2 data-i18n="dashboard.bankName">بنكي</h2>
+                <p data-i18n="dashboard.systemDescription">نظام إدارة الحسابات</p>
+                <div class="language-selector">
+                    <select id="languageSelect">
+                        <option value="ar">العربية</option>
+                        <option value="en">English</option>
+                    </select>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <div class="menu-item active" data-page="home">
+                    <span class="menu-item-icon"><i class="fas fa-home"></i></span>
+                    <span data-i18n="dashboard.home">الرئيسية</span>
+                </div>
+                <div class="menu-item" data-page="transactions">
+                    <span class="menu-item-icon"><i class="fas fa-exchange-alt"></i></span>
+                    <span data-i18n="dashboard.transactions">العمليات</span>
+                </div>
+                <div class="menu-item" data-page="transfer">
+                    <span class="menu-item-icon"><i class="fas fa-paper-plane"></i></span>
+                    <span data-i18n="dashboard.transfer">تحويل</span>
+                </div>
+                <div class="menu-item" data-page="clients">
+                    <span class="menu-item-icon"><i class="fas fa-users"></i></span>
+                    <span data-i18n="dashboard.clients">العملاء</span>
+                </div>
+                <div class="menu-item" data-page="profile">
+                    <span class="menu-item-icon"><i class="fas fa-user"></i></span>
+                    <span data-i18n="dashboard.profile">الملف الشخصي</span>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="logoutBtn" class="btn btn-logout" data-i18n="dashboard.logout">تسجيل الخروج</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Home Page -->
+            <section id="homePage" class="page-section active">
+                <div class="dashboard-header">
+                    <h1 data-i18n="dashboard.welcome">مرحباً،</h1> <span id="welcomeName"></span></h1>
+                    <p data-i18n="dashboard.overview">نظرة عامة على حسابك البنكي</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue"><i class="fas fa-wallet"></i></div>
+                        <div class="stat-info">
+                            <h3 data-i18n="dashboard.currentBalance">الرصيد الحالي</h3>
+                            <p id="currentBalance">0.00 ج.م</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green"><i class="fas fa-arrow-up"></i></div>
+                        <div class="stat-info">
+                            <h3 data-i18n="dashboard.totalDeposits">إجمالي الإيداعات</h3>
+                            <p id="totalDeposits">0.00 ج.م</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange"><i class="fas fa-arrow-down"></i></div>
+                        <div class="stat-info">
+                            <h3 data-i18n="dashboard.totalWithdrawals">إجمالي السحوبات</h3>
+                            <p id="totalWithdrawals">0.00 ج.م</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple"><i class="fas fa-chart-line"></i></div>
+                        <div class="stat-info">
+                            <h3 data-i18n="dashboard.totalTransactions">عدد العمليات</h3>
+                            <p id="totalTransactions">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-content">
+                    <div class="balance-card">
+                        <h2 data-i18n="dashboard.quickActions">العمليات السريعة</h2>
+                        <div class="balance-amount" id="balance">0.00 ج.م</div>
+                        <div class="balance-actions">
+                            <button class="btn btn-deposit" id="depositBtn" data-i18n="dashboard.deposit">إيداع</button>
+                            <button class="btn btn-withdraw" id="withdrawBtn"
+                                data-i18n="dashboard.withdraw">سحب</button>
+                        </div>
+                    </div>
+
+                    <div class="transactions-card">
+                        <h2 data-i18n="dashboard.recentTransactions">آخر العمليات</h2>
+                        <div id="recentTransactionsList" class="transactions-list"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Transactions Page -->
+            <section id="transactionsPage" class="page-section">
+                <div class="dashboard-header">
+                    <h1 data-i18n="dashboard.allTransactions">جميع العمليات</h1>
+                    <p data-i18n="dashboard.transactionLog">سجل كامل لجميع المعاملات المالية</p>
+                </div>
+                <div class="transactions-card">
+                    <h2 data-i18n="dashboard.transactionHistory">سجل العمليات</h2>
+                    <div id="allTransactionsList" class="transactions-list"></div>
+                </div>
+            </section>
+
+            <!-- Transfer Page -->
+            <section id="transferPage" class="page-section">
+                <div class="dashboard-header">
+                    <h1 data-i18n="dashboard.moneyTransfer">تحويل الأموال</h1>
+                    <p data-i18n="dashboard.transferDescription">قم بتحويل الأموال إلى حساب آخر</p>
+                </div>
+                <div class="transfer-form">
+                    <h2 data-i18n="dashboard.newTransfer">تحويل جديد</h2>
+                    <form id="transferForm">
+                        <div class="input-group">
+                            <label for="recipientAccount" data-i18n="dashboard.recipientAccount">رقم حساب
+                                المستلم</label>
+                            <input type="text" id="recipientAccount" placeholder="12345678901234" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="transferAmount" data-i18n="dashboard.transferAmount">المبلغ</label>
+                            <input type="number" id="transferAmount" min="1" placeholder="0.00" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="transferNote" data-i18n="dashboard.notes">ملاحظات (اختياري)</label>
+                            <input type="text" id="transferNote" placeholder="Transfer Reason">
+                        </div>
+                        <button type="submit" class="btn btn-transfer" data-i18n="dashboard.transferNow">تحويل
+                            الآن</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Clients Page -->
+            <section id="clientsPage" class="page-section">
+                <div class="dashboard-header">
+                    <h1 data-i18n="dashboard.clientsTitle">إدارة العملاء</h1>
+                    <p data-i18n="dashboard.clientsDescription">عرض جميع العملاء وتفاصيل التحويلات</p>
+                </div>
+
+                <div class="clients-container">
+                    <div class="clients-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon blue"><i class="fas fa-users"></i></div>
+                            <div class="stat-info">
+                                <h3 data-i18n="dashboard.totalClients">إجمالي العملاء</h3>
+                                <p id="totalClients">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon green"><i class="fas fa-exchange-alt"></i></div>
+                            <div class="stat-info">
+                                <h3 data-i18n="dashboard.totalTransfers">إجمالي التحويلات</h3>
+                                <p id="totalAllTransfers">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon purple"><i class="fas fa-money-bill-wave"></i></div>
+                            <div class="stat-info">
+                                <h3 data-i18n="dashboard.totalTransferredAmount">إجمالي المبالغ المحولة</h3>
+                                <p id="totalTransferredAmount">0.00 ج.م</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="clients-table-container">
+                        <h2 data-i18n="dashboard.allClients">جميع العملاء</h2>
+                        <div class="table-responsive">
+                            <table class="clients-table" id="clientsTable">
+                                <thead>
+                                    <tr>
+                                        <th data-i18n="dashboard.clientName">اسم العميل</th>
+                                        <th data-i18n="dashboard.clientEmail">البريد الإلكتروني</th>
+                                        <th data-i18n="dashboard.accountNumber">رقم الحساب</th>
+                                        <th data-i18n="dashboard.clientBalance">الرصيد</th>
+                                        <th data-i18n="dashboard.clientTransfers">عدد التحويلات</th>
+                                        <th data-i18n="dashboard.lastActivity">آخر نشاط</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="clientsTableBody">
+                                    <tr>
+                                        <td colspan="6" class="loading-text" data-i18n="common.loading">جاري التحميل...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="transfers-table-container">
+                        <h2 data-i18n="dashboard.allTransfers">جميع التحويلات</h2>
+                        <div class="table-responsive">
+                            <table class="transfers-table" id="transfersTable">
+                                <thead>
+                                    <tr>
+                                        <th data-i18n="dashboard.transferDate">التاريخ</th>
+                                        <th data-i18n="dashboard.fromClient">من</th>
+                                        <th data-i18n="dashboard.toClient">إلى</th>
+                                        <th data-i18n="dashboard.transferAmount">المبلغ</th>
+                                        <th data-i18n="dashboard.transferType">النوع</th>
+                                        <th data-i18n="dashboard.transferNote">الملاحظات</th>
+
+                                    </tr>
+                                </thead>
+                                <tbody id="transfersTableBody">
+                                    <tr>
+                                        <td colspan="6" class="loading-text" data-i18n="common.loading">جاري التحميل...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profile Page -->
+            <section id="profilePage" class="page-section">
+                <div class="dashboard-header">
+                    <h1 data-i18n="dashboard.profileTitle">الملف الشخصي</h1>
+                    <p data-i18n="dashboard.profileDescription">معلومات حسابك الشخصية</p>
+                </div>
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar" id="profileAvatar"><i class="fas fa-user"></i></div>
+                        <h2 class="profile-name" id="profileName"></h2>
+                        <p class="profile-email" id="profileEmail"></p>
+                    </div>
+                    <div class="account-info">
+                        <div class="info-row">
+                            <span class="label" data-i18n="dashboard.fullNameLabel">الاسم الكامل:</span>
+                            <span class="value" id="userName"></span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label" data-i18n="dashboard.emailLabel">البريد الإلكتروني:</span>
+                            <span class="value" id="userEmail"></span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label" data-i18n="dashboard.phoneLabel">رقم الهاتف:</span>
+                            <span class="value" id="userPhone"></span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label" data-i18n="dashboard.accountNumberLabel">رقم الحساب:</span>
+                            <span class="value" id="accountNumber"></span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label" data-i18n="dashboard.creationDate">تاريخ الإنشاء:</span>
+                            <span class="value" id="accountCreated"></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Transaction Modal -->
+    <div id="transactionModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <form id="transactionForm">
+                <div class="input-group">
+                    <label for="amount" data-i18n="common.amount">المبلغ</label>
+                    <input type="number" id="amount" min="1" placeholder="0.00" required>
+                </div>
+                <button type="submit" data-i18n="common.confirm">تأكيد</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="translations.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="login.title">تسجيل الدخول - نظام البنك</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="language-selector">
+            <select id="languageSelect">
+                <option value="ar">العربية</option>
+                <option value="en">English</option>
+            </select>
+        </div>
+        <div class="form-box">
+            <h1 data-i18n="login.heading">تسجيل الدخول</h1>
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="email" data-i18n="common.email">البريد الإلكتروني</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="input-group">
+                    <label for="password" data-i18n="common.password">كلمة المرور</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" id="loginBtn" data-i18n="login.login">دخول</button>
+                <p class="error-message" id="errorMessage"></p>
+            </form>
+            <p class="link-text"><a href="register.html" data-i18n="login.noAccount">ليس لديك حساب؟ سجل الآن</a></p>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="translations.js"></script>
+    <script src="login.js"></script>
+</body>
+
+</html>
